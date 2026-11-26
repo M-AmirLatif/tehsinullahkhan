@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --space-navy: #071426;
+  --midnight: #0B1930;
+  --white: #FFFFFF;
+  --soft-gray: #F3F5F8;
+  --gold: #D6B36A;
+  --sky: #7FB6E8;
+  --near-navy: #0E1B2E;
+  --muted-navy: #5B6678;
+  --font-noto-nastaliq: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+  --font-noto-sans-arabic: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Nastaliq typography rules: high line-height, zero letter-spacing, visible overflow to eliminate merging and clipping */
+html {
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 19px;
+  }
+}
+
+body {
+  font-family: var(--font-noto-nastaliq);
+  font-size: 1.15rem;
+  line-height: 2.6;
+  letter-spacing: normal !important;
+  text-align: start;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--space-navy);
+  color: #E2E8F0;
+  overflow-x: hidden;
+}
+
+/* Headings with generous line-height and vertical padding to prevent glyph clipping */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 2.3 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  padding-block: 0.45rem;
+  margin-block-end: 0.5rem;
+  overflow: visible;
+}
+
+h1 {
+  line-height: 2.4 !important;
+  padding-block: 0.6rem;
+}
+
+h2 {
+  line-height: 2.3 !important;
+  padding-block: 0.5rem;
+}
+
+h3 {
+  line-height: 2.2 !important;
+  padding-block: 0.4rem;
+}
+
+p, li, blockquote {
+  line-height: 2.6 !important;
+  padding-block: 0.25rem;
+}
+
+/* Nastaliq-safe clamp classes */
+.urdu-title {
+  line-height: 2.4 !important;
+  padding-block: 0.35rem 0.5rem !important;
+  overflow: visible;
+}
+
+.line-clamp-1 {
+  line-height: 2.4 !important;
+  padding-block-end: 0.35rem;
+}
+
+.line-clamp-2 {
+  line-height: 2.35 !important;
+  padding-block-end: 0.5rem;
+}
+
+.line-clamp-3 {
+  line-height: 2.4 !important;
+  padding-block-end: 0.5rem;
+}
+
+/* Fallback font for buttons, small labels, dates and form fields */
+button, input, select, textarea, .ui-font {
+  font-family: var(--font-noto-sans-arabic);
+  letter-spacing: normal;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Starfield canvas / CSS background */
+.cosmic-starfield {
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, rgba(214, 179, 106, 0.8), rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 160px 120px, rgba(127, 182, 232, 0.8), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 240px 180px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 300px 80px, rgba(214, 179, 106, 0.6), rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 380px 220px, #ffffff, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 400px 300px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cosmicDrift {
+    from { background-position: 0 0; }
+    to { background-position: 400px 300px; }
+  }
+  .cosmic-drift {
+    animation: cosmicDrift 180s linear infinite;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #071426;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3a5f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D6B36A;
+}
+
+/* Tiptap RTL Editor styles */
+.ProseMirror {
+  outline: none;
+  min-height: 250px;
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-noto-nastaliq);
+  line-height: 2.5;
+}
+.ProseMirror p {
+  margin-bottom: 1.5rem;
+}
+.ProseMirror h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #D6B36A;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  line-height: 2.2 !important;
+}
+.ProseMirror blockquote {
+  border-inline-start: 4px solid #D6B36A;
+  padding-inline-start: 1rem;
+  margin-block: 1.5rem;
+  color: #7FB6E8;
+  font-style: italic;
+  line-height: 2.4 !important;
+}
