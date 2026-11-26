@@ -13,6 +13,16 @@ interface ArticleDetailPageProps {
   }>;
 }
 
+export async function generateStaticParams() {
+  const articles = await prisma.article.findMany({
+    where: { status: "published" },
+    select: { slug: true },
+  });
+  return articles.map((article) => ({
+    slug: article.slug,
+  }));
+}
+
 export async function generateMetadata({ params }: ArticleDetailPageProps) {
   const { slug } = await params;
   const article = await prisma.article.findUnique({
